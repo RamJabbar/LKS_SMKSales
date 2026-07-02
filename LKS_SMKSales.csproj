@@ -102,6 +102,12 @@
     <Compile Include="SalesForm1.Designer.cs">
       <DependentUpon>SalesForm1.cs</DependentUpon>
     </Compile>
+    <Compile Include="UcHistory.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UcHistory.Designer.cs">
+      <DependentUpon>UcHistory.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="HistoryOrderForm.resx">
       <DependentUpon>HistoryOrderForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -134,6 +140,9 @@
     </Compile>
     <EmbeddedResource Include="SalesForm1.resx">
       <DependentUpon>SalesForm1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UcHistory.resx">
+      <DependentUpon>UcHistory.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="LKSSMKSALES.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>

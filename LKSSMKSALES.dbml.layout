@@ -1,82 +1,89 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 11.25" name="LKSSMKSALES">
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11.25, 10.25" name="LKSSMKSALES">
   <DataContextMoniker Name="/LKSSMKSALESDataContext" />
   <nestedChildShapes>
-    <classShape Id="5b634898-5b9e-4f5e-99d9-f638ea15580e" absoluteBounds="7.375, 2.5, 2, 2.1554996744791666">
-      <DataClassMoniker Name="/LKSSMKSALESDataContext/Merchandise" />
-      <nestedChildShapes>
-        <elementListCompartment Id="15c119ce-61a3-4f9f-8bfd-6480695592fd" absoluteBounds="7.3900000000000006, 2.96, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
-      </nestedChildShapes>
-    </classShape>
-    <classShape Id="690c2989-a978-47d5-b6c1-ca2165f9cf9d" absoluteBounds="5.75, 0.5, 2, 1.7708968098958331">
-      <DataClassMoniker Name="/LKSSMKSALESDataContext/SalesDetail" />
-      <nestedChildShapes>
-        <elementListCompartment Id="e0397216-f84d-4230-ab8c-b9bf9b8066f6" absoluteBounds="5.765, 0.96, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
-      </nestedChildShapes>
-    </classShape>
-    <associationConnector edgePoints="[(8.5625005 : 2.5); (8.5625005 : 1.38544840494792); (7.75 : 1.38544840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/LKSSMKSALESDataContext/Merchandise/Merchandise_SalesDetail" />
-      <nodes>
-        <classShapeMoniker Id="5b634898-5b9e-4f5e-99d9-f638ea15580e" />
-        <classShapeMoniker Id="690c2989-a978-47d5-b6c1-ca2165f9cf9d" />
-      </nodes>
-    </associationConnector>
-    <classShape Id="89ca7389-f616-46bc-838b-7634a857c74e" absoluteBounds="1.625, 5.25, 2, 1.1939925130208333">
-      <DataClassMoniker Name="/LKSSMKSALESDataContext/Model" />
-      <nestedChildShapes>
-        <elementListCompartment Id="2c6f7f3d-2429-4cc9-9c02-c18fd873b2de" absoluteBounds="1.6399999999999997, 5.71, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
-      </nestedChildShapes>
-    </classShape>
-    <associationConnector edgePoints="[(3.625 : 5.84699625651042); (3.94791666666667 : 5.84699625651042 : JumpStart); (4.11458333333333 : 5.84699625651042 : JumpEnd); (6.88541716666667 : 5.84699625651042 : JumpStart); (7.05208383333333 : 5.84699625651042 : JumpEnd); (8.375 : 5.84699625651042); (8.375 : 4.65549967447917)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/LKSSMKSALESDataContext/Model/Model_Merchandise" />
-      <nodes>
-        <classShapeMoniker Id="89ca7389-f616-46bc-838b-7634a857c74e" />
-        <classShapeMoniker Id="5b634898-5b9e-4f5e-99d9-f638ea15580e" />
-      </nodes>
-    </associationConnector>
-    <classShape Id="ef4577b0-4ded-471b-a494-555dd9f6dfbc" absoluteBounds="2.375, 2.5, 2, 1.1939925130208333">
-      <DataClassMoniker Name="/LKSSMKSALESDataContext/Role" />
-      <nestedChildShapes>
-        <elementListCompartment Id="8e504d91-89c8-43d7-adbc-a2ff249493db" absoluteBounds="2.39, 2.96, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
-      </nestedChildShapes>
-    </classShape>
-    <classShape Id="a205c154-4181-4518-9062-ef53c86168ae" absoluteBounds="4.625, 3.25, 2, 1.9631982421875">
-      <DataClassMoniker Name="/LKSSMKSALESDataContext/SalesHeader" />
-      <nestedChildShapes>
-        <elementListCompartment Id="474584a2-00c4-4a53-811e-8b36eceea3aa" absoluteBounds="4.6400000000000006, 3.71, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
-      </nestedChildShapes>
-    </classShape>
-    <classShape Id="728fbd61-99c1-49d8-8e06-b012122f4ea4" absoluteBounds="6.5, 8.875, 2, 2.1554996744791666">
+    <classShape Id="58dae056-e1d6-49f7-886d-b91bb9adc1d8" absoluteBounds="3.5, 0.875, 2, 2.1554996744791666">
       <DataClassMoniker Name="/LKSSMKSALESDataContext/Administrator" />
       <nestedChildShapes>
-        <elementListCompartment Id="e316a41e-cc65-42e3-a24c-9f1fbe130abd" absoluteBounds="6.5150000000000006, 9.335, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="83dfc2e3-ada9-48a1-8bcb-8deb38d57e7a" absoluteBounds="3.515, 1.335, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(6.9687505 : 8.875); (6.9687505 : 4.96559895833333); (6.625 : 4.96559895833333)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/LKSSMKSALESDataContext/Administrator/Administrator_SalesHeader" />
-      <nodes>
-        <classShapeMoniker Id="728fbd61-99c1-49d8-8e06-b012122f4ea4" />
-        <classShapeMoniker Id="a205c154-4181-4518-9062-ef53c86168ae" />
-      </nodes>
-    </associationConnector>
-    <associationConnector edgePoints="[(4.03125 : 3.69399251302083); (4.03125 : 9.95274983723958); (6.5 : 9.95274983723958)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/LKSSMKSALESDataContext/Role/Role_Administrator" />
-      <nodes>
-        <classShapeMoniker Id="ef4577b0-4ded-471b-a494-555dd9f6dfbc" />
-        <classShapeMoniker Id="728fbd61-99c1-49d8-8e06-b012122f4ea4" />
-      </nodes>
-    </associationConnector>
-    <classShape Id="75ffc45d-ae3e-4945-9c36-e395c96a4198" absoluteBounds="0.5, 0.75, 2, 1.5785953776041666">
+    <classShape Id="13d73da1-a223-4aab-b83d-480bbe4a1d77" absoluteBounds="6.25, 1, 2, 1.9631982421875003">
+      <DataClassMoniker Name="/LKSSMKSALESDataContext/salesheader" />
+      <nestedChildShapes>
+        <elementListCompartment Id="923f3c3f-b0ba-4378-b732-633e9fc67358" absoluteBounds="6.265, 1.46, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="694be9ef-1421-413c-afb0-983839e70fb7" absoluteBounds="3.5, 5.25, 2, 1.5785953776041666">
       <DataClassMoniker Name="/LKSSMKSALESDataContext/Customer" />
       <nestedChildShapes>
-        <elementListCompartment Id="edcc388e-3116-4c03-9a48-dfa334623c7a" absoluteBounds="0.51500000000000012, 1.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+        <elementListCompartment Id="fbd24954-64dc-4489-9488-53d4a1cd7b8b" absoluteBounds="3.515, 5.71, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
       </nestedChildShapes>
     </classShape>
-    <associationConnector edgePoints="[(1.40625 : 2.32859537760417); (1.40625 : 4.48484537760417); (3.94791666666667 : 4.48484537760417 : JumpStart); (4.11458333333333 : 4.48484537760417 : JumpEnd); (4.625 : 4.48484537760417)]" fixedFrom="Algorithm" fixedTo="Algorithm">
-      <AssociationMoniker Name="/LKSSMKSALESDataContext/Customer/Customer_SalesHeader" />
+    <classShape Id="cb9a9552-5b2e-4f7f-b08a-ad3715f19591" absoluteBounds="6.25, 7.875, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/LKSSMKSALESDataContext/Merchandise" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b41dc10e-65a4-401a-a793-ab19ffa30a3d" absoluteBounds="6.265, 8.335, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b1a24dea-fdc9-4506-954c-e134b1acbbea" absoluteBounds="3.5, 8.375, 2, 1.1939925130208344">
+      <DataClassMoniker Name="/LKSSMKSALESDataContext/Model" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f8609a80-423b-43c5-aa74-d745a9788c09" absoluteBounds="3.515, 8.835, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2f376220-0c72-4c55-8f46-fac7f5e72c91" absoluteBounds="0.75, 1.375, 2, 1.1939925130208335">
+      <DataClassMoniker Name="/LKSSMKSALESDataContext/role" />
+      <nestedChildShapes>
+        <elementListCompartment Id="616e0bf8-aaea-4f75-bc96-9349187d0bf1" absoluteBounds="0.765, 1.835, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f11af0dd-5bba-42c0-8d6e-ee2d54357112" absoluteBounds="9, 1.125, 2, 1.7708968098958329">
+      <DataClassMoniker Name="/LKSSMKSALESDataContext/SalesDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="718da690-7710-4bee-8c9b-4c102bcbda86" absoluteBounds="9.015, 1.585, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.5 : 1.98159912109375); (6.25 : 1.98159912109375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/LKSSMKSALESDataContext/Administrator/Administrator_salesheader" />
       <nodes>
-        <classShapeMoniker Id="75ffc45d-ae3e-4945-9c36-e395c96a4198" />
-        <classShapeMoniker Id="a205c154-4181-4518-9062-ef53c86168ae" />
+        <classShapeMoniker Id="58dae056-e1d6-49f7-886d-b91bb9adc1d8" />
+        <classShapeMoniker Id="13d73da1-a223-4aab-b83d-480bbe4a1d77" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 6.03929768880208); (7.25 : 6.03929768880208); (7.25 : 2.9631982421875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/LKSSMKSALESDataContext/Customer/Customer_salesheader" />
+      <nodes>
+        <classShapeMoniker Id="694be9ef-1421-413c-afb0-983839e70fb7" />
+        <classShapeMoniker Id="13d73da1-a223-4aab-b83d-480bbe4a1d77" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 8.97199625651042); (6.25 : 8.97199625651042)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/LKSSMKSALESDataContext/Model/Model_Merchandise" />
+      <nodes>
+        <classShapeMoniker Id="b1a24dea-fdc9-4506-954c-e134b1acbbea" />
+        <classShapeMoniker Id="cb9a9552-5b2e-4f7f-b08a-ad3715f19591" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 1.97199625651042); (3.5 : 1.97199625651042)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/LKSSMKSALESDataContext/role/role_Administrator" />
+      <nodes>
+        <classShapeMoniker Id="2f376220-0c72-4c55-8f46-fac7f5e72c91" />
+        <classShapeMoniker Id="58dae056-e1d6-49f7-886d-b91bb9adc1d8" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 8.95274983723958); (10 : 8.95274983723958); (10 : 2.89589680989583)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/LKSSMKSALESDataContext/Merchandise/Merchandise_SalesDetail" />
+      <nodes>
+        <classShapeMoniker Id="cb9a9552-5b2e-4f7f-b08a-ad3715f19591" />
+        <classShapeMoniker Id="f11af0dd-5bba-42c0-8d6e-ee2d54357112" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 2.01044840494792); (9 : 2.01044840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/LKSSMKSALESDataContext/salesheader/salesheader_SalesDetail" />
+      <nodes>
+        <classShapeMoniker Id="13d73da1-a223-4aab-b83d-480bbe4a1d77" />
+        <classShapeMoniker Id="f11af0dd-5bba-42c0-8d6e-ee2d54357112" />
       </nodes>
     </associationConnector>
   </nestedChildShapes>

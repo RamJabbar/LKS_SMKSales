@@ -36,10 +36,11 @@
             this.btnCheck = new System.Windows.Forms.Button();
             this.btnPay = new System.Windows.Forms.Button();
             this.lblTotal = new System.Windows.Forms.Label();
-            this.radioButton1 = new System.Windows.Forms.RadioButton();
-            this.radioButton2 = new System.Windows.Forms.RadioButton();
+            this.rbcash = new System.Windows.Forms.RadioButton();
+            this.rbcard = new System.Windows.Forms.RadioButton();
             this.tbCustId = new System.Windows.Forms.TextBox();
             this.tbCardNum = new System.Windows.Forms.TextBox();
+            this.lblId = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // label1
@@ -89,12 +90,13 @@
             // 
             // btnCheck
             // 
-            this.btnCheck.Location = new System.Drawing.Point(674, 143);
+            this.btnCheck.Location = new System.Drawing.Point(465, 196);
             this.btnCheck.Name = "btnCheck";
             this.btnCheck.Size = new System.Drawing.Size(75, 23);
             this.btnCheck.TabIndex = 6;
             this.btnCheck.Text = "Check";
             this.btnCheck.UseVisualStyleBackColor = true;
+            this.btnCheck.Click += new System.EventHandler(this.btnCheck_Click);
             // 
             // btnPay
             // 
@@ -104,6 +106,7 @@
             this.btnPay.TabIndex = 7;
             this.btnPay.Text = "Pay";
             this.btnPay.UseVisualStyleBackColor = true;
+            this.btnPay.Click += new System.EventHandler(this.btnPay_Click);
             // 
             // lblTotal
             // 
@@ -113,28 +116,30 @@
             this.lblTotal.Size = new System.Drawing.Size(44, 20);
             this.lblTotal.TabIndex = 8;
             this.lblTotal.Text = "Total";
+            this.lblTotal.Click += new System.EventHandler(this.lblTotal_Click);
             // 
-            // radioButton1
+            // rbcash
             // 
-            this.radioButton1.AutoSize = true;
-            this.radioButton1.Location = new System.Drawing.Point(322, 314);
-            this.radioButton1.Name = "radioButton1";
-            this.radioButton1.Size = new System.Drawing.Size(71, 24);
-            this.radioButton1.TabIndex = 9;
-            this.radioButton1.TabStop = true;
-            this.radioButton1.Text = "Cash";
-            this.radioButton1.UseVisualStyleBackColor = true;
+            this.rbcash.AutoSize = true;
+            this.rbcash.Location = new System.Drawing.Point(322, 314);
+            this.rbcash.Name = "rbcash";
+            this.rbcash.Size = new System.Drawing.Size(71, 24);
+            this.rbcash.TabIndex = 9;
+            this.rbcash.TabStop = true;
+            this.rbcash.Text = "Cash";
+            this.rbcash.UseVisualStyleBackColor = true;
             // 
-            // radioButton2
+            // rbcard
             // 
-            this.radioButton2.AutoSize = true;
-            this.radioButton2.Location = new System.Drawing.Point(465, 314);
-            this.radioButton2.Name = "radioButton2";
-            this.radioButton2.Size = new System.Drawing.Size(68, 24);
-            this.radioButton2.TabIndex = 10;
-            this.radioButton2.TabStop = true;
-            this.radioButton2.Text = "Card";
-            this.radioButton2.UseVisualStyleBackColor = true;
+            this.rbcard.AutoSize = true;
+            this.rbcard.Location = new System.Drawing.Point(465, 314);
+            this.rbcard.Name = "rbcard";
+            this.rbcard.Size = new System.Drawing.Size(68, 24);
+            this.rbcard.TabIndex = 10;
+            this.rbcard.TabStop = true;
+            this.rbcard.Text = "Card";
+            this.rbcard.UseVisualStyleBackColor = true;
+            this.rbcard.CheckedChanged += new System.EventHandler(this.rbcard_CheckedChanged);
             // 
             // tbCustId
             // 
@@ -150,15 +155,25 @@
             this.tbCardNum.Size = new System.Drawing.Size(100, 26);
             this.tbCardNum.TabIndex = 12;
             // 
+            // lblId
+            // 
+            this.lblId.AutoSize = true;
+            this.lblId.Location = new System.Drawing.Point(611, 203);
+            this.lblId.Name = "lblId";
+            this.lblId.Size = new System.Drawing.Size(44, 20);
+            this.lblId.TabIndex = 13;
+            this.lblId.Text = "Total";
+            // 
             // PaymentForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.lblId);
             this.Controls.Add(this.tbCardNum);
             this.Controls.Add(this.tbCustId);
-            this.Controls.Add(this.radioButton2);
-            this.Controls.Add(this.radioButton1);
+            this.Controls.Add(this.rbcard);
+            this.Controls.Add(this.rbcash);
             this.Controls.Add(this.lblTotal);
             this.Controls.Add(this.btnPay);
             this.Controls.Add(this.btnCheck);
@@ -185,9 +200,10 @@
         private System.Windows.Forms.Button btnCheck;
         private System.Windows.Forms.Button btnPay;
         private System.Windows.Forms.Label lblTotal;
-        private System.Windows.Forms.RadioButton radioButton1;
-        private System.Windows.Forms.RadioButton radioButton2;
+        private System.Windows.Forms.RadioButton rbcash;
+        private System.Windows.Forms.RadioButton rbcard;
         private System.Windows.Forms.TextBox tbCustId;
         private System.Windows.Forms.TextBox tbCardNum;
+        private System.Windows.Forms.Label lblId;
     }
 }

@@ -33,5 +33,16 @@ namespace LKS_SMKSales.Properties {
                 return ((string)(this["LKS_SMKSalesConnectionString"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=.;Initial Catalog=SMKSALES;Integrated Security=True;TrustServerCertif" +
+            "icate=True")]
+        public string SMKSALESConnectionString {
+            get {
+                return ((string)(this["SMKSALESConnectionString"]));
+            }
+        }
     }
 }

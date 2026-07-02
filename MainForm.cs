@@ -19,20 +19,24 @@ namespace LKS_SMKSales
 
         private void MainForm_Load(object sender, EventArgs e)
         {
+
+            if (LoginForm.administrator1.Roleid == 2)
+            {
+                modelToolStripMenuItem.Visible = false;
+                merchandiseToolStripMenuItem.Visible = false;
+            }
             IsMdiContainer = true;
         }
 
         private void logoutToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            LoginForm login = new LoginForm();
-            login.Show();
-
-            this.Hide();
+           new LoginForm().Show();
+           Hide();
         }
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
-           Close();
+           Application.Exit();
         }
 
         private void customerToolStripMenuItem_Click(object sender, EventArgs e)

@@ -30,14 +30,12 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
             this.dgvData = new System.Windows.Forms.DataGridView();
-            this.pb1 = new System.Windows.Forms.PictureBox();
-            this.pb2 = new System.Windows.Forms.PictureBox();
             this.tbSearch = new System.Windows.Forms.TextBox();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.lbltotal = new System.Windows.Forms.Label();
+            this.lblcust = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvData)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pb1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pb2)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -58,40 +56,16 @@
             this.label2.TabIndex = 1;
             this.label2.Text = "Search";
             // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(704, 382);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(44, 20);
-            this.label3.TabIndex = 2;
-            this.label3.Text = "Total";
-            // 
             // dgvData
             // 
             this.dgvData.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvData.Location = new System.Drawing.Point(215, 90);
+            this.dgvData.Location = new System.Drawing.Point(111, 173);
             this.dgvData.Name = "dgvData";
             this.dgvData.RowHeadersWidth = 62;
             this.dgvData.RowTemplate.Height = 28;
-            this.dgvData.Size = new System.Drawing.Size(414, 150);
+            this.dgvData.Size = new System.Drawing.Size(743, 150);
             this.dgvData.TabIndex = 21;
-            // 
-            // pb1
-            // 
-            this.pb1.Location = new System.Drawing.Point(88, 452);
-            this.pb1.Name = "pb1";
-            this.pb1.Size = new System.Drawing.Size(121, 185);
-            this.pb1.TabIndex = 22;
-            this.pb1.TabStop = false;
-            // 
-            // pb2
-            // 
-            this.pb2.Location = new System.Drawing.Point(357, 452);
-            this.pb2.Name = "pb2";
-            this.pb2.Size = new System.Drawing.Size(121, 185);
-            this.pb2.TabIndex = 23;
-            this.pb2.TabStop = false;
+            this.dgvData.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvData_CellClick);
             // 
             // tbSearch
             // 
@@ -99,24 +73,47 @@
             this.tbSearch.Name = "tbSearch";
             this.tbSearch.Size = new System.Drawing.Size(100, 26);
             this.tbSearch.TabIndex = 24;
+            this.tbSearch.TextChanged += new System.EventHandler(this.tbSearch_TextChanged);
+            // 
+            // flowLayoutPanel1
+            // 
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(12, 360);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(920, 277);
+            this.flowLayoutPanel1.TabIndex = 25;
+            // 
+            // lbltotal
+            // 
+            this.lbltotal.AutoSize = true;
+            this.lbltotal.Location = new System.Drawing.Point(794, 337);
+            this.lbltotal.Name = "lbltotal";
+            this.lbltotal.Size = new System.Drawing.Size(0, 20);
+            this.lbltotal.TabIndex = 26;
+            // 
+            // lblcust
+            // 
+            this.lblcust.AutoSize = true;
+            this.lblcust.Location = new System.Drawing.Point(47, 337);
+            this.lblcust.Name = "lblcust";
+            this.lblcust.Size = new System.Drawing.Size(0, 20);
+            this.lblcust.TabIndex = 27;
             // 
             // HistoryOrderForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(944, 679);
+            this.Controls.Add(this.lblcust);
+            this.Controls.Add(this.lbltotal);
+            this.Controls.Add(this.flowLayoutPanel1);
             this.Controls.Add(this.tbSearch);
-            this.Controls.Add(this.pb2);
-            this.Controls.Add(this.pb1);
             this.Controls.Add(this.dgvData);
-            this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Name = "HistoryOrderForm";
             this.Text = "HistoryOrderForm";
+            this.Load += new System.EventHandler(this.HistoryOrderForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvData)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pb1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pb2)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -126,10 +123,10 @@
 
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label3;
         private System.Windows.Forms.DataGridView dgvData;
-        private System.Windows.Forms.PictureBox pb1;
-        private System.Windows.Forms.PictureBox pb2;
         private System.Windows.Forms.TextBox tbSearch;
+        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
+        private System.Windows.Forms.Label lbltotal;
+        private System.Windows.Forms.Label lblcust;
     }
 }

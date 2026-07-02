@@ -30,7 +30,7 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
+            this.lbltotal = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
@@ -39,13 +39,20 @@
             this.tbName = new System.Windows.Forms.TextBox();
             this.tbQty = new System.Windows.Forms.TextBox();
             this.tbPrice = new System.Windows.Forms.TextBox();
-            this.picBox = new System.Windows.Forms.PictureBox();
+            this.pb = new System.Windows.Forms.PictureBox();
             this.dgvData = new System.Windows.Forms.DataGridView();
-            this.dgvdataDelete = new System.Windows.Forms.DataGridView();
+            this.dgvCart = new System.Windows.Forms.DataGridView();
             this.tbSearch = new System.Windows.Forms.TextBox();
-            ((System.ComponentModel.ISupportInitialize)(this.picBox)).BeginInit();
+            this.column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Model = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Qty = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Price = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Subtotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnRemove = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            ((System.ComponentModel.ISupportInitialize)(this.pb)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvData)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvdataDelete)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvCart)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -66,14 +73,14 @@
             this.label2.TabIndex = 1;
             this.label2.Text = "Search";
             // 
-            // label3
+            // lbltotal
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(545, 706);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(44, 20);
-            this.label3.TabIndex = 2;
-            this.label3.Text = "Total";
+            this.lbltotal.AutoSize = true;
+            this.lbltotal.Location = new System.Drawing.Point(545, 706);
+            this.lbltotal.Name = "lbltotal";
+            this.lbltotal.Size = new System.Drawing.Size(44, 20);
+            this.lbltotal.TabIndex = 2;
+            this.lbltotal.Text = "Total";
             // 
             // label4
             // 
@@ -110,6 +117,7 @@
             this.btnBuy.TabIndex = 6;
             this.btnBuy.Text = "Buy";
             this.btnBuy.UseVisualStyleBackColor = true;
+            this.btnBuy.Click += new System.EventHandler(this.btnBuy_Click);
             // 
             // btnAdd
             // 
@@ -119,6 +127,7 @@
             this.btnAdd.TabIndex = 7;
             this.btnAdd.Text = "Add";
             this.btnAdd.UseVisualStyleBackColor = true;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // tbName
             // 
@@ -141,13 +150,14 @@
             this.tbPrice.Size = new System.Drawing.Size(100, 26);
             this.tbPrice.TabIndex = 10;
             // 
-            // picBox
+            // pb
             // 
-            this.picBox.Location = new System.Drawing.Point(90, 344);
-            this.picBox.Name = "picBox";
-            this.picBox.Size = new System.Drawing.Size(100, 116);
-            this.picBox.TabIndex = 11;
-            this.picBox.TabStop = false;
+            this.pb.Location = new System.Drawing.Point(90, 344);
+            this.pb.Name = "pb";
+            this.pb.Size = new System.Drawing.Size(100, 116);
+            this.pb.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pb.TabIndex = 11;
+            this.pb.TabStop = false;
             // 
             // dgvData
             // 
@@ -158,16 +168,27 @@
             this.dgvData.RowTemplate.Height = 28;
             this.dgvData.Size = new System.Drawing.Size(414, 150);
             this.dgvData.TabIndex = 20;
+            this.dgvData.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvData_CellClick);
+           
             // 
-            // dgvdataDelete
+            // dgvCart
             // 
-            this.dgvdataDelete.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvdataDelete.Location = new System.Drawing.Point(188, 492);
-            this.dgvdataDelete.Name = "dgvdataDelete";
-            this.dgvdataDelete.RowHeadersWidth = 62;
-            this.dgvdataDelete.RowTemplate.Height = 28;
-            this.dgvdataDelete.Size = new System.Drawing.Size(414, 150);
-            this.dgvdataDelete.TabIndex = 21;
+            this.dgvCart.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvCart.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.column1,
+            this.Column2,
+            this.Model,
+            this.Qty,
+            this.Price,
+            this.Subtotal,
+            this.btnRemove});
+            this.dgvCart.Location = new System.Drawing.Point(29, 496);
+            this.dgvCart.Name = "dgvCart";
+            this.dgvCart.RowHeadersWidth = 62;
+            this.dgvCart.RowTemplate.Height = 28;
+            this.dgvCart.Size = new System.Drawing.Size(1103, 150);
+            this.dgvCart.TabIndex = 21;
+            this.dgvCart.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCart_CellClick);
             // 
             // tbSearch
             // 
@@ -175,16 +196,66 @@
             this.tbSearch.Name = "tbSearch";
             this.tbSearch.Size = new System.Drawing.Size(100, 26);
             this.tbSearch.TabIndex = 22;
+            this.tbSearch.TextChanged += new System.EventHandler(this.tbSearch_TextChanged);
+            // 
+            // column1
+            // 
+            this.column1.HeaderText = "ID";
+            this.column1.MinimumWidth = 8;
+            this.column1.Name = "column1";
+            this.column1.Width = 150;
+            // 
+            // Column2
+            // 
+            this.Column2.HeaderText = "Name";
+            this.Column2.MinimumWidth = 8;
+            this.Column2.Name = "Column2";
+            this.Column2.Width = 150;
+            // 
+            // Model
+            // 
+            this.Model.HeaderText = "Model";
+            this.Model.MinimumWidth = 8;
+            this.Model.Name = "Model";
+            this.Model.Width = 150;
+            // 
+            // Qty
+            // 
+            this.Qty.HeaderText = "Qty";
+            this.Qty.MinimumWidth = 8;
+            this.Qty.Name = "Qty";
+            this.Qty.Width = 150;
+            // 
+            // Price
+            // 
+            this.Price.HeaderText = "Price";
+            this.Price.MinimumWidth = 8;
+            this.Price.Name = "Price";
+            this.Price.Width = 150;
+            // 
+            // Subtotal
+            // 
+            this.Subtotal.HeaderText = "Sub Total";
+            this.Subtotal.MinimumWidth = 8;
+            this.Subtotal.Name = "Subtotal";
+            this.Subtotal.Width = 150;
+            // 
+            // btnRemove
+            // 
+            this.btnRemove.HeaderText = "Remove";
+            this.btnRemove.MinimumWidth = 8;
+            this.btnRemove.Name = "btnRemove";
+            this.btnRemove.Width = 150;
             // 
             // SalesForm1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 777);
+            this.ClientSize = new System.Drawing.Size(1244, 777);
             this.Controls.Add(this.tbSearch);
-            this.Controls.Add(this.dgvdataDelete);
+            this.Controls.Add(this.dgvCart);
             this.Controls.Add(this.dgvData);
-            this.Controls.Add(this.picBox);
+            this.Controls.Add(this.pb);
             this.Controls.Add(this.tbPrice);
             this.Controls.Add(this.tbQty);
             this.Controls.Add(this.tbName);
@@ -193,15 +264,15 @@
             this.Controls.Add(this.label6);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.label4);
-            this.Controls.Add(this.label3);
+            this.Controls.Add(this.lbltotal);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Name = "SalesForm1";
             this.Text = "SalesForm1";
             this.Load += new System.EventHandler(this.SalesForm1_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.picBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pb)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvData)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvdataDelete)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvCart)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -211,7 +282,7 @@
 
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lbltotal;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label6;
@@ -220,9 +291,16 @@
         private System.Windows.Forms.TextBox tbName;
         private System.Windows.Forms.TextBox tbQty;
         private System.Windows.Forms.TextBox tbPrice;
-        private System.Windows.Forms.PictureBox picBox;
+        private System.Windows.Forms.PictureBox pb;
         private System.Windows.Forms.DataGridView dgvData;
-        private System.Windows.Forms.DataGridView dgvdataDelete;
+        private System.Windows.Forms.DataGridView dgvCart;
         private System.Windows.Forms.TextBox tbSearch;
+        private System.Windows.Forms.DataGridViewTextBoxColumn column1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Model;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Qty;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Price;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Subtotal;
+        private System.Windows.Forms.DataGridViewTextBoxColumn btnRemove;
     }
 }

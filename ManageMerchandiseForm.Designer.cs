@@ -50,12 +50,13 @@
             this.nudPrice = new System.Windows.Forms.NumericUpDown();
             this.nudStock = new System.Windows.Forms.NumericUpDown();
             this.tbPhoto = new System.Windows.Forms.TextBox();
-            this.btnPhoto = new System.Windows.Forms.Button();
-            this.picBox = new System.Windows.Forms.PictureBox();
+            this.btnAdd = new System.Windows.Forms.Button();
+            this.pb = new System.Windows.Forms.PictureBox();
+            this.tbSearch = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvData)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudPrice)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudStock)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pb)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -148,51 +149,58 @@
             this.dgvData.RowTemplate.Height = 28;
             this.dgvData.Size = new System.Drawing.Size(414, 150);
             this.dgvData.TabIndex = 19;
+            this.dgvData.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvData_CellClick);
+            this.dgvData.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvData_CellContentClick);
             // 
             // btnUpdate
             // 
             this.btnUpdate.Location = new System.Drawing.Point(553, 640);
             this.btnUpdate.Name = "btnUpdate";
-            this.btnUpdate.Size = new System.Drawing.Size(75, 23);
+            this.btnUpdate.Size = new System.Drawing.Size(75, 35);
             this.btnUpdate.TabIndex = 24;
             this.btnUpdate.Text = "update";
             this.btnUpdate.UseVisualStyleBackColor = true;
+            this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
             // 
             // btnDelete
             // 
             this.btnDelete.Location = new System.Drawing.Point(670, 640);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(75, 23);
+            this.btnDelete.Size = new System.Drawing.Size(75, 35);
             this.btnDelete.TabIndex = 23;
             this.btnDelete.Text = "delete";
             this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // btnSave
             // 
             this.btnSave.Location = new System.Drawing.Point(472, 696);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(75, 23);
+            this.btnSave.Size = new System.Drawing.Size(75, 35);
             this.btnSave.TabIndex = 22;
             this.btnSave.Text = "save";
             this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // btnCancel
             // 
             this.btnCancel.Location = new System.Drawing.Point(602, 696);
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(75, 23);
+            this.btnCancel.Size = new System.Drawing.Size(75, 35);
             this.btnCancel.TabIndex = 21;
             this.btnCancel.Text = "cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // btnInsert
             // 
             this.btnInsert.Location = new System.Drawing.Point(446, 640);
             this.btnInsert.Name = "btnInsert";
-            this.btnInsert.Size = new System.Drawing.Size(75, 23);
+            this.btnInsert.Size = new System.Drawing.Size(75, 35);
             this.btnInsert.TabIndex = 20;
             this.btnInsert.Text = "Insert";
             this.btnInsert.UseVisualStyleBackColor = true;
+            this.btnInsert.Click += new System.EventHandler(this.btnInsert_Click);
             // 
             // tbId
             // 
@@ -244,30 +252,41 @@
             this.tbPhoto.Size = new System.Drawing.Size(100, 26);
             this.tbPhoto.TabIndex = 31;
             // 
-            // btnPhoto
+            // btnAdd
             // 
-            this.btnPhoto.Location = new System.Drawing.Point(719, 322);
-            this.btnPhoto.Name = "btnPhoto";
-            this.btnPhoto.Size = new System.Drawing.Size(36, 30);
-            this.btnPhoto.TabIndex = 32;
-            this.btnPhoto.Text = "...";
-            this.btnPhoto.UseVisualStyleBackColor = true;
+            this.btnAdd.Location = new System.Drawing.Point(719, 322);
+            this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Size = new System.Drawing.Size(36, 30);
+            this.btnAdd.TabIndex = 32;
+            this.btnAdd.Text = "...";
+            this.btnAdd.UseVisualStyleBackColor = true;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
-            // picBox
+            // pb
             // 
-            this.picBox.Location = new System.Drawing.Point(626, 380);
-            this.picBox.Name = "picBox";
-            this.picBox.Size = new System.Drawing.Size(129, 151);
-            this.picBox.TabIndex = 33;
-            this.picBox.TabStop = false;
+            this.pb.Location = new System.Drawing.Point(626, 380);
+            this.pb.Name = "pb";
+            this.pb.Size = new System.Drawing.Size(129, 151);
+            this.pb.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pb.TabIndex = 33;
+            this.pb.TabStop = false;
+            // 
+            // tbSearch
+            // 
+            this.tbSearch.Location = new System.Drawing.Point(761, 75);
+            this.tbSearch.Name = "tbSearch";
+            this.tbSearch.Size = new System.Drawing.Size(100, 26);
+            this.tbSearch.TabIndex = 34;
+            this.tbSearch.TextChanged += new System.EventHandler(this.tbSearch_TextChanged);
             // 
             // ManageMerchandiseForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(884, 729);
-            this.Controls.Add(this.picBox);
-            this.Controls.Add(this.btnPhoto);
+            this.Controls.Add(this.tbSearch);
+            this.Controls.Add(this.pb);
+            this.Controls.Add(this.btnAdd);
             this.Controls.Add(this.tbPhoto);
             this.Controls.Add(this.nudStock);
             this.Controls.Add(this.nudPrice);
@@ -296,7 +315,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvData)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudPrice)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudStock)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pb)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -326,7 +345,8 @@
         private System.Windows.Forms.NumericUpDown nudPrice;
         private System.Windows.Forms.NumericUpDown nudStock;
         private System.Windows.Forms.TextBox tbPhoto;
-        private System.Windows.Forms.Button btnPhoto;
-        private System.Windows.Forms.PictureBox picBox;
+        private System.Windows.Forms.Button btnAdd;
+        private System.Windows.Forms.PictureBox pb;
+        private System.Windows.Forms.TextBox tbSearch;
     }
 }

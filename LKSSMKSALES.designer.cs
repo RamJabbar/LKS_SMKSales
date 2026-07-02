@@ -22,7 +22,7 @@ namespace LKS_SMKSales
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="LKS_SMKSales")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="SMKSALES")]
 	public partial class LKSSMKSALESDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -30,31 +30,31 @@ namespace LKS_SMKSales
 		
     #region Extensibility Method Definitions
     partial void OnCreated();
-    partial void InsertMerchandise(Merchandise instance);
-    partial void UpdateMerchandise(Merchandise instance);
-    partial void DeleteMerchandise(Merchandise instance);
-    partial void InsertSalesDetail(SalesDetail instance);
-    partial void UpdateSalesDetail(SalesDetail instance);
-    partial void DeleteSalesDetail(SalesDetail instance);
-    partial void InsertModel(Model instance);
-    partial void UpdateModel(Model instance);
-    partial void DeleteModel(Model instance);
-    partial void InsertRole(Role instance);
-    partial void UpdateRole(Role instance);
-    partial void DeleteRole(Role instance);
-    partial void InsertSalesHeader(SalesHeader instance);
-    partial void UpdateSalesHeader(SalesHeader instance);
-    partial void DeleteSalesHeader(SalesHeader instance);
     partial void InsertAdministrator(Administrator instance);
     partial void UpdateAdministrator(Administrator instance);
     partial void DeleteAdministrator(Administrator instance);
+    partial void Insertsalesheader(salesheader instance);
+    partial void Updatesalesheader(salesheader instance);
+    partial void Deletesalesheader(salesheader instance);
     partial void InsertCustomer(Customer instance);
     partial void UpdateCustomer(Customer instance);
     partial void DeleteCustomer(Customer instance);
+    partial void InsertMerchandise(Merchandise instance);
+    partial void UpdateMerchandise(Merchandise instance);
+    partial void DeleteMerchandise(Merchandise instance);
+    partial void InsertModel(Model instance);
+    partial void UpdateModel(Model instance);
+    partial void DeleteModel(Model instance);
+    partial void Insertrole(role instance);
+    partial void Updaterole(role instance);
+    partial void Deleterole(role instance);
+    partial void InsertSalesDetail(SalesDetail instance);
+    partial void UpdateSalesDetail(SalesDetail instance);
+    partial void DeleteSalesDetail(SalesDetail instance);
     #endregion
 		
 		public LKSSMKSALESDataContext() : 
-				base(global::LKS_SMKSales.Properties.Settings.Default.LKS_SMKSalesConnectionString, mappingSource)
+				base(global::LKS_SMKSales.Properties.Settings.Default.SMKSALESConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -83,19 +83,35 @@ namespace LKS_SMKSales
 			OnCreated();
 		}
 		
+		public System.Data.Linq.Table<Administrator> Administrators
+		{
+			get
+			{
+				return this.GetTable<Administrator>();
+			}
+		}
+		
+		public System.Data.Linq.Table<salesheader> salesheaders
+		{
+			get
+			{
+				return this.GetTable<salesheader>();
+			}
+		}
+		
+		public System.Data.Linq.Table<Customer> Customers
+		{
+			get
+			{
+				return this.GetTable<Customer>();
+			}
+		}
+		
 		public System.Data.Linq.Table<Merchandise> Merchandises
 		{
 			get
 			{
 				return this.GetTable<Merchandise>();
-			}
-		}
-		
-		public System.Data.Linq.Table<SalesDetail> SalesDetails
-		{
-			get
-			{
-				return this.GetTable<SalesDetail>();
 			}
 		}
 		
@@ -107,36 +123,749 @@ namespace LKS_SMKSales
 			}
 		}
 		
-		public System.Data.Linq.Table<Role> Roles
+		public System.Data.Linq.Table<role> roles
 		{
 			get
 			{
-				return this.GetTable<Role>();
+				return this.GetTable<role>();
 			}
 		}
 		
-		public System.Data.Linq.Table<SalesHeader> SalesHeaders
+		public System.Data.Linq.Table<SalesDetail> SalesDetails
 		{
 			get
 			{
-				return this.GetTable<SalesHeader>();
+				return this.GetTable<SalesDetail>();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Administrator")]
+	public partial class Administrator : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _Id;
+		
+		private int _Roleid;
+		
+		private string _Name;
+		
+		private string _Email;
+		
+		private string _Password;
+		
+		private string _PhoneNumber;
+		
+		private System.DateTime _Birthdate;
+		
+		private EntitySet<salesheader> _salesheaders;
+		
+		private EntityRef<role> _role;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnIdChanging(int value);
+    partial void OnIdChanged();
+    partial void OnRoleidChanging(int value);
+    partial void OnRoleidChanged();
+    partial void OnNameChanging(string value);
+    partial void OnNameChanged();
+    partial void OnEmailChanging(string value);
+    partial void OnEmailChanged();
+    partial void OnPasswordChanging(string value);
+    partial void OnPasswordChanged();
+    partial void OnPhoneNumberChanging(string value);
+    partial void OnPhoneNumberChanged();
+    partial void OnBirthdateChanging(System.DateTime value);
+    partial void OnBirthdateChanged();
+    #endregion
+		
+		public Administrator()
+		{
+			this._salesheaders = new EntitySet<salesheader>(new Action<salesheader>(this.attach_salesheaders), new Action<salesheader>(this.detach_salesheaders));
+			this._role = default(EntityRef<role>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int Id
+		{
+			get
+			{
+				return this._Id;
+			}
+			set
+			{
+				if ((this._Id != value))
+				{
+					this.OnIdChanging(value);
+					this.SendPropertyChanging();
+					this._Id = value;
+					this.SendPropertyChanged("Id");
+					this.OnIdChanged();
+				}
 			}
 		}
 		
-		public System.Data.Linq.Table<Administrator> Administrators
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Roleid", DbType="Int NOT NULL")]
+		public int Roleid
 		{
 			get
 			{
-				return this.GetTable<Administrator>();
+				return this._Roleid;
+			}
+			set
+			{
+				if ((this._Roleid != value))
+				{
+					if (this._role.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnRoleidChanging(value);
+					this.SendPropertyChanging();
+					this._Roleid = value;
+					this.SendPropertyChanged("Roleid");
+					this.OnRoleidChanged();
+				}
 			}
 		}
 		
-		public System.Data.Linq.Table<Customer> Customers
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name", DbType="VarChar(255) NOT NULL", CanBeNull=false)]
+		public string Name
 		{
 			get
 			{
-				return this.GetTable<Customer>();
+				return this._Name;
 			}
+			set
+			{
+				if ((this._Name != value))
+				{
+					this.OnNameChanging(value);
+					this.SendPropertyChanging();
+					this._Name = value;
+					this.SendPropertyChanged("Name");
+					this.OnNameChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Email", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string Email
+		{
+			get
+			{
+				return this._Email;
+			}
+			set
+			{
+				if ((this._Email != value))
+				{
+					this.OnEmailChanging(value);
+					this.SendPropertyChanging();
+					this._Email = value;
+					this.SendPropertyChanged("Email");
+					this.OnEmailChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Password", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string Password
+		{
+			get
+			{
+				return this._Password;
+			}
+			set
+			{
+				if ((this._Password != value))
+				{
+					this.OnPasswordChanging(value);
+					this.SendPropertyChanging();
+					this._Password = value;
+					this.SendPropertyChanged("Password");
+					this.OnPasswordChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PhoneNumber", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string PhoneNumber
+		{
+			get
+			{
+				return this._PhoneNumber;
+			}
+			set
+			{
+				if ((this._PhoneNumber != value))
+				{
+					this.OnPhoneNumberChanging(value);
+					this.SendPropertyChanging();
+					this._PhoneNumber = value;
+					this.SendPropertyChanged("PhoneNumber");
+					this.OnPhoneNumberChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Birthdate", DbType="Date NOT NULL")]
+		public System.DateTime Birthdate
+		{
+			get
+			{
+				return this._Birthdate;
+			}
+			set
+			{
+				if ((this._Birthdate != value))
+				{
+					this.OnBirthdateChanging(value);
+					this.SendPropertyChanging();
+					this._Birthdate = value;
+					this.SendPropertyChanged("Birthdate");
+					this.OnBirthdateChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Administrator_salesheader", Storage="_salesheaders", ThisKey="Id", OtherKey="AdministratorId")]
+		public EntitySet<salesheader> salesheaders
+		{
+			get
+			{
+				return this._salesheaders;
+			}
+			set
+			{
+				this._salesheaders.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="role_Administrator", Storage="_role", ThisKey="Roleid", OtherKey="Id", IsForeignKey=true)]
+		public role role
+		{
+			get
+			{
+				return this._role.Entity;
+			}
+			set
+			{
+				role previousValue = this._role.Entity;
+				if (((previousValue != value) 
+							|| (this._role.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._role.Entity = null;
+						previousValue.Administrators.Remove(this);
+					}
+					this._role.Entity = value;
+					if ((value != null))
+					{
+						value.Administrators.Add(this);
+						this._Roleid = value.Id;
+					}
+					else
+					{
+						this._Roleid = default(int);
+					}
+					this.SendPropertyChanged("role");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+		
+		private void attach_salesheaders(salesheader entity)
+		{
+			this.SendPropertyChanging();
+			entity.Administrator = this;
+		}
+		
+		private void detach_salesheaders(salesheader entity)
+		{
+			this.SendPropertyChanging();
+			entity.Administrator = null;
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.salesheader")]
+	public partial class salesheader : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private string _Id;
+		
+		private int _AdministratorId;
+		
+		private string _CustomerId;
+		
+		private System.DateTime _Date;
+		
+		private string _PaymentType;
+		
+		private string _CardNumber;
+		
+		private EntitySet<SalesDetail> _SalesDetails;
+		
+		private EntityRef<Administrator> _Administrator;
+		
+		private EntityRef<Customer> _Customer;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnIdChanging(string value);
+    partial void OnIdChanged();
+    partial void OnAdministratorIdChanging(int value);
+    partial void OnAdministratorIdChanged();
+    partial void OnCustomerIdChanging(string value);
+    partial void OnCustomerIdChanged();
+    partial void OnDateChanging(System.DateTime value);
+    partial void OnDateChanged();
+    partial void OnPaymentTypeChanging(string value);
+    partial void OnPaymentTypeChanged();
+    partial void OnCardNumberChanging(string value);
+    partial void OnCardNumberChanged();
+    #endregion
+		
+		public salesheader()
+		{
+			this._SalesDetails = new EntitySet<SalesDetail>(new Action<SalesDetail>(this.attach_SalesDetails), new Action<SalesDetail>(this.detach_SalesDetails));
+			this._Administrator = default(EntityRef<Administrator>);
+			this._Customer = default(EntityRef<Customer>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", DbType="VarChar(11) NOT NULL", CanBeNull=false, IsPrimaryKey=true)]
+		public string Id
+		{
+			get
+			{
+				return this._Id;
+			}
+			set
+			{
+				if ((this._Id != value))
+				{
+					this.OnIdChanging(value);
+					this.SendPropertyChanging();
+					this._Id = value;
+					this.SendPropertyChanged("Id");
+					this.OnIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AdministratorId", DbType="Int NOT NULL")]
+		public int AdministratorId
+		{
+			get
+			{
+				return this._AdministratorId;
+			}
+			set
+			{
+				if ((this._AdministratorId != value))
+				{
+					if (this._Administrator.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnAdministratorIdChanging(value);
+					this.SendPropertyChanging();
+					this._AdministratorId = value;
+					this.SendPropertyChanged("AdministratorId");
+					this.OnAdministratorIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustomerId", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string CustomerId
+		{
+			get
+			{
+				return this._CustomerId;
+			}
+			set
+			{
+				if ((this._CustomerId != value))
+				{
+					if (this._Customer.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnCustomerIdChanging(value);
+					this.SendPropertyChanging();
+					this._CustomerId = value;
+					this.SendPropertyChanged("CustomerId");
+					this.OnCustomerIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Date", DbType="Date NOT NULL")]
+		public System.DateTime Date
+		{
+			get
+			{
+				return this._Date;
+			}
+			set
+			{
+				if ((this._Date != value))
+				{
+					this.OnDateChanging(value);
+					this.SendPropertyChanging();
+					this._Date = value;
+					this.SendPropertyChanged("Date");
+					this.OnDateChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PaymentType", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string PaymentType
+		{
+			get
+			{
+				return this._PaymentType;
+			}
+			set
+			{
+				if ((this._PaymentType != value))
+				{
+					this.OnPaymentTypeChanging(value);
+					this.SendPropertyChanging();
+					this._PaymentType = value;
+					this.SendPropertyChanged("PaymentType");
+					this.OnPaymentTypeChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CardNumber", DbType="VarChar(16)")]
+		public string CardNumber
+		{
+			get
+			{
+				return this._CardNumber;
+			}
+			set
+			{
+				if ((this._CardNumber != value))
+				{
+					this.OnCardNumberChanging(value);
+					this.SendPropertyChanging();
+					this._CardNumber = value;
+					this.SendPropertyChanged("CardNumber");
+					this.OnCardNumberChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="salesheader_SalesDetail", Storage="_SalesDetails", ThisKey="Id", OtherKey="SalesHeaderId")]
+		public EntitySet<SalesDetail> SalesDetails
+		{
+			get
+			{
+				return this._SalesDetails;
+			}
+			set
+			{
+				this._SalesDetails.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Administrator_salesheader", Storage="_Administrator", ThisKey="AdministratorId", OtherKey="Id", IsForeignKey=true)]
+		public Administrator Administrator
+		{
+			get
+			{
+				return this._Administrator.Entity;
+			}
+			set
+			{
+				Administrator previousValue = this._Administrator.Entity;
+				if (((previousValue != value) 
+							|| (this._Administrator.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Administrator.Entity = null;
+						previousValue.salesheaders.Remove(this);
+					}
+					this._Administrator.Entity = value;
+					if ((value != null))
+					{
+						value.salesheaders.Add(this);
+						this._AdministratorId = value.Id;
+					}
+					else
+					{
+						this._AdministratorId = default(int);
+					}
+					this.SendPropertyChanged("Administrator");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Customer_salesheader", Storage="_Customer", ThisKey="CustomerId", OtherKey="Id", IsForeignKey=true)]
+		public Customer Customer
+		{
+			get
+			{
+				return this._Customer.Entity;
+			}
+			set
+			{
+				Customer previousValue = this._Customer.Entity;
+				if (((previousValue != value) 
+							|| (this._Customer.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._Customer.Entity = null;
+						previousValue.salesheaders.Remove(this);
+					}
+					this._Customer.Entity = value;
+					if ((value != null))
+					{
+						value.salesheaders.Add(this);
+						this._CustomerId = value.Id;
+					}
+					else
+					{
+						this._CustomerId = default(string);
+					}
+					this.SendPropertyChanged("Customer");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+		
+		private void attach_SalesDetails(SalesDetail entity)
+		{
+			this.SendPropertyChanging();
+			entity.salesheader = this;
+		}
+		
+		private void detach_SalesDetails(SalesDetail entity)
+		{
+			this.SendPropertyChanging();
+			entity.salesheader = null;
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Customer")]
+	public partial class Customer : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private string _Id;
+		
+		private string _Name;
+		
+		private string _Email;
+		
+		private string _PhoneNumber;
+		
+		private EntitySet<salesheader> _salesheaders;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnIdChanging(string value);
+    partial void OnIdChanged();
+    partial void OnNameChanging(string value);
+    partial void OnNameChanged();
+    partial void OnEmailChanging(string value);
+    partial void OnEmailChanged();
+    partial void OnPhoneNumberChanging(string value);
+    partial void OnPhoneNumberChanged();
+    #endregion
+		
+		public Customer()
+		{
+			this._salesheaders = new EntitySet<salesheader>(new Action<salesheader>(this.attach_salesheaders), new Action<salesheader>(this.detach_salesheaders));
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", DbType="VarChar(10) NOT NULL", CanBeNull=false, IsPrimaryKey=true)]
+		public string Id
+		{
+			get
+			{
+				return this._Id;
+			}
+			set
+			{
+				if ((this._Id != value))
+				{
+					this.OnIdChanging(value);
+					this.SendPropertyChanging();
+					this._Id = value;
+					this.SendPropertyChanged("Id");
+					this.OnIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name", DbType="VarChar(255) NOT NULL", CanBeNull=false)]
+		public string Name
+		{
+			get
+			{
+				return this._Name;
+			}
+			set
+			{
+				if ((this._Name != value))
+				{
+					this.OnNameChanging(value);
+					this.SendPropertyChanging();
+					this._Name = value;
+					this.SendPropertyChanged("Name");
+					this.OnNameChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Email", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string Email
+		{
+			get
+			{
+				return this._Email;
+			}
+			set
+			{
+				if ((this._Email != value))
+				{
+					this.OnEmailChanging(value);
+					this.SendPropertyChanging();
+					this._Email = value;
+					this.SendPropertyChanged("Email");
+					this.OnEmailChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PhoneNumber", DbType="VarChar(20)")]
+		public string PhoneNumber
+		{
+			get
+			{
+				return this._PhoneNumber;
+			}
+			set
+			{
+				if ((this._PhoneNumber != value))
+				{
+					this.OnPhoneNumberChanging(value);
+					this.SendPropertyChanging();
+					this._PhoneNumber = value;
+					this.SendPropertyChanged("PhoneNumber");
+					this.OnPhoneNumberChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Customer_salesheader", Storage="_salesheaders", ThisKey="Id", OtherKey="CustomerId")]
+		public EntitySet<salesheader> salesheaders
+		{
+			get
+			{
+				return this._salesheaders;
+			}
+			set
+			{
+				this._salesheaders.Assign(value);
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+		
+		private void attach_salesheaders(salesheader entity)
+		{
+			this.SendPropertyChanging();
+			entity.Customer = this;
+		}
+		
+		private void detach_salesheaders(salesheader entity)
+		{
+			this.SendPropertyChanging();
+			entity.Customer = null;
 		}
 	}
 	
@@ -315,7 +1044,7 @@ namespace LKS_SMKSales
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ImagePath", DbType="Text NOT NULL", CanBeNull=false, UpdateCheck=UpdateCheck.Never)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ImagePath", DbType="Text", UpdateCheck=UpdateCheck.Never)]
 		public string ImagePath
 		{
 			get
@@ -412,205 +1141,6 @@ namespace LKS_SMKSales
 		{
 			this.SendPropertyChanging();
 			entity.Merchandise = null;
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.SalesDetail")]
-	public partial class SalesDetail : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _Id;
-		
-		private string _SalesHeaderId;
-		
-		private string _MerchandiseId;
-		
-		private int _Qty;
-		
-		private int _Price;
-		
-		private EntityRef<Merchandise> _Merchandise;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIdChanging(int value);
-    partial void OnIdChanged();
-    partial void OnSalesHeaderIdChanging(string value);
-    partial void OnSalesHeaderIdChanged();
-    partial void OnMerchandiseIdChanging(string value);
-    partial void OnMerchandiseIdChanged();
-    partial void OnQtyChanging(int value);
-    partial void OnQtyChanged();
-    partial void OnPriceChanging(int value);
-    partial void OnPriceChanged();
-    #endregion
-		
-		public SalesDetail()
-		{
-			this._Merchandise = default(EntityRef<Merchandise>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public int Id
-		{
-			get
-			{
-				return this._Id;
-			}
-			set
-			{
-				if ((this._Id != value))
-				{
-					this.OnIdChanging(value);
-					this.SendPropertyChanging();
-					this._Id = value;
-					this.SendPropertyChanged("Id");
-					this.OnIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SalesHeaderId", DbType="VarChar(11) NOT NULL", CanBeNull=false)]
-		public string SalesHeaderId
-		{
-			get
-			{
-				return this._SalesHeaderId;
-			}
-			set
-			{
-				if ((this._SalesHeaderId != value))
-				{
-					this.OnSalesHeaderIdChanging(value);
-					this.SendPropertyChanging();
-					this._SalesHeaderId = value;
-					this.SendPropertyChanged("SalesHeaderId");
-					this.OnSalesHeaderIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MerchandiseId", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
-		public string MerchandiseId
-		{
-			get
-			{
-				return this._MerchandiseId;
-			}
-			set
-			{
-				if ((this._MerchandiseId != value))
-				{
-					if (this._Merchandise.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnMerchandiseIdChanging(value);
-					this.SendPropertyChanging();
-					this._MerchandiseId = value;
-					this.SendPropertyChanged("MerchandiseId");
-					this.OnMerchandiseIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Qty", DbType="Int NOT NULL")]
-		public int Qty
-		{
-			get
-			{
-				return this._Qty;
-			}
-			set
-			{
-				if ((this._Qty != value))
-				{
-					this.OnQtyChanging(value);
-					this.SendPropertyChanging();
-					this._Qty = value;
-					this.SendPropertyChanged("Qty");
-					this.OnQtyChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Price", DbType="Int NOT NULL")]
-		public int Price
-		{
-			get
-			{
-				return this._Price;
-			}
-			set
-			{
-				if ((this._Price != value))
-				{
-					this.OnPriceChanging(value);
-					this.SendPropertyChanging();
-					this._Price = value;
-					this.SendPropertyChanged("Price");
-					this.OnPriceChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Merchandise_SalesDetail", Storage="_Merchandise", ThisKey="MerchandiseId", OtherKey="Id", IsForeignKey=true)]
-		public Merchandise Merchandise
-		{
-			get
-			{
-				return this._Merchandise.Entity;
-			}
-			set
-			{
-				Merchandise previousValue = this._Merchandise.Entity;
-				if (((previousValue != value) 
-							|| (this._Merchandise.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._Merchandise.Entity = null;
-						previousValue.SalesDetails.Remove(this);
-					}
-					this._Merchandise.Entity = value;
-					if ((value != null))
-					{
-						value.SalesDetails.Add(this);
-						this._MerchandiseId = value.Id;
-					}
-					else
-					{
-						this._MerchandiseId = default(string);
-					}
-					this.SendPropertyChanged("Merchandise");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
 		}
 	}
 	
@@ -728,8 +1258,8 @@ namespace LKS_SMKSales
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Role")]
-	public partial class Role : INotifyPropertyChanging, INotifyPropertyChanged
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.role")]
+	public partial class role : INotifyPropertyChanging, INotifyPropertyChanged
 	{
 		
 		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
@@ -750,7 +1280,7 @@ namespace LKS_SMKSales
     partial void OnNameChanged();
     #endregion
 		
-		public Role()
+		public role()
 		{
 			this._Administrators = new EntitySet<Administrator>(new Action<Administrator>(this.attach_Administrators), new Action<Administrator>(this.detach_Administrators));
 			OnCreated();
@@ -796,7 +1326,7 @@ namespace LKS_SMKSales
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Role_Administrator", Storage="_Administrators", ThisKey="Id", OtherKey="RoleId")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="role_Administrator", Storage="_Administrators", ThisKey="Id", OtherKey="Roleid")]
 		public EntitySet<Administrator> Administrators
 		{
 			get
@@ -832,303 +1362,35 @@ namespace LKS_SMKSales
 		private void attach_Administrators(Administrator entity)
 		{
 			this.SendPropertyChanging();
-			entity.Role = this;
+			entity.role = this;
 		}
 		
 		private void detach_Administrators(Administrator entity)
 		{
 			this.SendPropertyChanging();
-			entity.Role = null;
+			entity.role = null;
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.SalesHeader")]
-	public partial class SalesHeader : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private string _Id;
-		
-		private int _AdministratorId;
-		
-		private string _CustomerId;
-		
-		private System.DateTime _Date;
-		
-		private string _PaymentType;
-		
-		private string _CardNumber;
-		
-		private EntityRef<Administrator> _Administrator;
-		
-		private EntityRef<Customer> _Customer;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIdChanging(string value);
-    partial void OnIdChanged();
-    partial void OnAdministratorIdChanging(int value);
-    partial void OnAdministratorIdChanged();
-    partial void OnCustomerIdChanging(string value);
-    partial void OnCustomerIdChanged();
-    partial void OnDateChanging(System.DateTime value);
-    partial void OnDateChanged();
-    partial void OnPaymentTypeChanging(string value);
-    partial void OnPaymentTypeChanged();
-    partial void OnCardNumberChanging(string value);
-    partial void OnCardNumberChanged();
-    #endregion
-		
-		public SalesHeader()
-		{
-			this._Administrator = default(EntityRef<Administrator>);
-			this._Customer = default(EntityRef<Customer>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", DbType="VarChar(11) NOT NULL", CanBeNull=false, IsPrimaryKey=true)]
-		public string Id
-		{
-			get
-			{
-				return this._Id;
-			}
-			set
-			{
-				if ((this._Id != value))
-				{
-					this.OnIdChanging(value);
-					this.SendPropertyChanging();
-					this._Id = value;
-					this.SendPropertyChanged("Id");
-					this.OnIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AdministratorId", DbType="Int NOT NULL")]
-		public int AdministratorId
-		{
-			get
-			{
-				return this._AdministratorId;
-			}
-			set
-			{
-				if ((this._AdministratorId != value))
-				{
-					if (this._Administrator.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnAdministratorIdChanging(value);
-					this.SendPropertyChanging();
-					this._AdministratorId = value;
-					this.SendPropertyChanged("AdministratorId");
-					this.OnAdministratorIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CustomerId", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string CustomerId
-		{
-			get
-			{
-				return this._CustomerId;
-			}
-			set
-			{
-				if ((this._CustomerId != value))
-				{
-					if (this._Customer.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnCustomerIdChanging(value);
-					this.SendPropertyChanging();
-					this._CustomerId = value;
-					this.SendPropertyChanged("CustomerId");
-					this.OnCustomerIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Date", DbType="Date NOT NULL")]
-		public System.DateTime Date
-		{
-			get
-			{
-				return this._Date;
-			}
-			set
-			{
-				if ((this._Date != value))
-				{
-					this.OnDateChanging(value);
-					this.SendPropertyChanging();
-					this._Date = value;
-					this.SendPropertyChanged("Date");
-					this.OnDateChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PaymentType", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string PaymentType
-		{
-			get
-			{
-				return this._PaymentType;
-			}
-			set
-			{
-				if ((this._PaymentType != value))
-				{
-					this.OnPaymentTypeChanging(value);
-					this.SendPropertyChanging();
-					this._PaymentType = value;
-					this.SendPropertyChanged("PaymentType");
-					this.OnPaymentTypeChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CardNumber", DbType="VarChar(16) NOT NULL", CanBeNull=false)]
-		public string CardNumber
-		{
-			get
-			{
-				return this._CardNumber;
-			}
-			set
-			{
-				if ((this._CardNumber != value))
-				{
-					this.OnCardNumberChanging(value);
-					this.SendPropertyChanging();
-					this._CardNumber = value;
-					this.SendPropertyChanged("CardNumber");
-					this.OnCardNumberChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Administrator_SalesHeader", Storage="_Administrator", ThisKey="AdministratorId", OtherKey="Id", IsForeignKey=true)]
-		public Administrator Administrator
-		{
-			get
-			{
-				return this._Administrator.Entity;
-			}
-			set
-			{
-				Administrator previousValue = this._Administrator.Entity;
-				if (((previousValue != value) 
-							|| (this._Administrator.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._Administrator.Entity = null;
-						previousValue.SalesHeaders.Remove(this);
-					}
-					this._Administrator.Entity = value;
-					if ((value != null))
-					{
-						value.SalesHeaders.Add(this);
-						this._AdministratorId = value.Id;
-					}
-					else
-					{
-						this._AdministratorId = default(int);
-					}
-					this.SendPropertyChanged("Administrator");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Customer_SalesHeader", Storage="_Customer", ThisKey="CustomerId", OtherKey="Id", IsForeignKey=true)]
-		public Customer Customer
-		{
-			get
-			{
-				return this._Customer.Entity;
-			}
-			set
-			{
-				Customer previousValue = this._Customer.Entity;
-				if (((previousValue != value) 
-							|| (this._Customer.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._Customer.Entity = null;
-						previousValue.SalesHeaders.Remove(this);
-					}
-					this._Customer.Entity = value;
-					if ((value != null))
-					{
-						value.SalesHeaders.Add(this);
-						this._CustomerId = value.Id;
-					}
-					else
-					{
-						this._CustomerId = default(string);
-					}
-					this.SendPropertyChanged("Customer");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Administrator")]
-	public partial class Administrator : INotifyPropertyChanging, INotifyPropertyChanged
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.SalesDetail")]
+	public partial class SalesDetail : INotifyPropertyChanging, INotifyPropertyChanged
 	{
 		
 		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
 		
 		private int _Id;
 		
-		private int _RoleId;
+		private string _SalesHeaderId;
 		
-		private string _Name;
+		private string _MerchandiseId;
 		
-		private string _Email;
+		private int _Qty;
 		
-		private string _Password;
+		private int _Price;
 		
-		private string _PhoneNumber;
+		private EntityRef<Merchandise> _Merchandise;
 		
-		private System.DateTime _BirthDate;
-		
-		private EntitySet<SalesHeader> _SalesHeaders;
-		
-		private EntityRef<Role> _Role;
+		private EntityRef<salesheader> _salesheader;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -1136,24 +1398,20 @@ namespace LKS_SMKSales
     partial void OnCreated();
     partial void OnIdChanging(int value);
     partial void OnIdChanged();
-    partial void OnRoleIdChanging(int value);
-    partial void OnRoleIdChanged();
-    partial void OnNameChanging(string value);
-    partial void OnNameChanged();
-    partial void OnEmailChanging(string value);
-    partial void OnEmailChanged();
-    partial void OnPasswordChanging(string value);
-    partial void OnPasswordChanged();
-    partial void OnPhoneNumberChanging(string value);
-    partial void OnPhoneNumberChanged();
-    partial void OnBirthDateChanging(System.DateTime value);
-    partial void OnBirthDateChanged();
+    partial void OnSalesHeaderIdChanging(string value);
+    partial void OnSalesHeaderIdChanged();
+    partial void OnMerchandiseIdChanging(string value);
+    partial void OnMerchandiseIdChanged();
+    partial void OnQtyChanging(int value);
+    partial void OnQtyChanged();
+    partial void OnPriceChanging(int value);
+    partial void OnPriceChanged();
     #endregion
 		
-		public Administrator()
+		public SalesDetail()
 		{
-			this._SalesHeaders = new EntitySet<SalesHeader>(new Action<SalesHeader>(this.attach_SalesHeaders), new Action<SalesHeader>(this.detach_SalesHeaders));
-			this._Role = default(EntityRef<Role>);
+			this._Merchandise = default(EntityRef<Merchandise>);
+			this._salesheader = default(EntityRef<salesheader>);
 			OnCreated();
 		}
 		
@@ -1177,173 +1435,158 @@ namespace LKS_SMKSales
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RoleId", DbType="Int NOT NULL")]
-		public int RoleId
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SalesHeaderId", DbType="VarChar(11) NOT NULL", CanBeNull=false)]
+		public string SalesHeaderId
 		{
 			get
 			{
-				return this._RoleId;
+				return this._SalesHeaderId;
 			}
 			set
 			{
-				if ((this._RoleId != value))
+				if ((this._SalesHeaderId != value))
 				{
-					if (this._Role.HasLoadedOrAssignedValue)
+					if (this._salesheader.HasLoadedOrAssignedValue)
 					{
 						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
 					}
-					this.OnRoleIdChanging(value);
+					this.OnSalesHeaderIdChanging(value);
 					this.SendPropertyChanging();
-					this._RoleId = value;
-					this.SendPropertyChanged("RoleId");
-					this.OnRoleIdChanged();
+					this._SalesHeaderId = value;
+					this.SendPropertyChanged("SalesHeaderId");
+					this.OnSalesHeaderIdChanged();
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name", DbType="VarChar(255) NOT NULL", CanBeNull=false)]
-		public string Name
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MerchandiseId", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
+		public string MerchandiseId
 		{
 			get
 			{
-				return this._Name;
+				return this._MerchandiseId;
 			}
 			set
 			{
-				if ((this._Name != value))
+				if ((this._MerchandiseId != value))
 				{
-					this.OnNameChanging(value);
+					if (this._Merchandise.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnMerchandiseIdChanging(value);
 					this.SendPropertyChanging();
-					this._Name = value;
-					this.SendPropertyChanged("Name");
-					this.OnNameChanged();
+					this._MerchandiseId = value;
+					this.SendPropertyChanged("MerchandiseId");
+					this.OnMerchandiseIdChanged();
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Email", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string Email
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Qty", DbType="Int NOT NULL")]
+		public int Qty
 		{
 			get
 			{
-				return this._Email;
+				return this._Qty;
 			}
 			set
 			{
-				if ((this._Email != value))
+				if ((this._Qty != value))
 				{
-					this.OnEmailChanging(value);
+					this.OnQtyChanging(value);
 					this.SendPropertyChanging();
-					this._Email = value;
-					this.SendPropertyChanged("Email");
-					this.OnEmailChanged();
+					this._Qty = value;
+					this.SendPropertyChanged("Qty");
+					this.OnQtyChanged();
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Password", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string Password
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Price", DbType="Int NOT NULL")]
+		public int Price
 		{
 			get
 			{
-				return this._Password;
+				return this._Price;
 			}
 			set
 			{
-				if ((this._Password != value))
+				if ((this._Price != value))
 				{
-					this.OnPasswordChanging(value);
+					this.OnPriceChanging(value);
 					this.SendPropertyChanging();
-					this._Password = value;
-					this.SendPropertyChanged("Password");
-					this.OnPasswordChanged();
+					this._Price = value;
+					this.SendPropertyChanged("Price");
+					this.OnPriceChanged();
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PhoneNumber", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string PhoneNumber
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Merchandise_SalesDetail", Storage="_Merchandise", ThisKey="MerchandiseId", OtherKey="Id", IsForeignKey=true)]
+		public Merchandise Merchandise
 		{
 			get
 			{
-				return this._PhoneNumber;
+				return this._Merchandise.Entity;
 			}
 			set
 			{
-				if ((this._PhoneNumber != value))
-				{
-					this.OnPhoneNumberChanging(value);
-					this.SendPropertyChanging();
-					this._PhoneNumber = value;
-					this.SendPropertyChanged("PhoneNumber");
-					this.OnPhoneNumberChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BirthDate", DbType="Date NOT NULL")]
-		public System.DateTime BirthDate
-		{
-			get
-			{
-				return this._BirthDate;
-			}
-			set
-			{
-				if ((this._BirthDate != value))
-				{
-					this.OnBirthDateChanging(value);
-					this.SendPropertyChanging();
-					this._BirthDate = value;
-					this.SendPropertyChanged("BirthDate");
-					this.OnBirthDateChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Administrator_SalesHeader", Storage="_SalesHeaders", ThisKey="Id", OtherKey="AdministratorId")]
-		public EntitySet<SalesHeader> SalesHeaders
-		{
-			get
-			{
-				return this._SalesHeaders;
-			}
-			set
-			{
-				this._SalesHeaders.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Role_Administrator", Storage="_Role", ThisKey="RoleId", OtherKey="Id", IsForeignKey=true)]
-		public Role Role
-		{
-			get
-			{
-				return this._Role.Entity;
-			}
-			set
-			{
-				Role previousValue = this._Role.Entity;
+				Merchandise previousValue = this._Merchandise.Entity;
 				if (((previousValue != value) 
-							|| (this._Role.HasLoadedOrAssignedValue == false)))
+							|| (this._Merchandise.HasLoadedOrAssignedValue == false)))
 				{
 					this.SendPropertyChanging();
 					if ((previousValue != null))
 					{
-						this._Role.Entity = null;
-						previousValue.Administrators.Remove(this);
+						this._Merchandise.Entity = null;
+						previousValue.SalesDetails.Remove(this);
 					}
-					this._Role.Entity = value;
+					this._Merchandise.Entity = value;
 					if ((value != null))
 					{
-						value.Administrators.Add(this);
-						this._RoleId = value.Id;
+						value.SalesDetails.Add(this);
+						this._MerchandiseId = value.Id;
 					}
 					else
 					{
-						this._RoleId = default(int);
+						this._MerchandiseId = default(string);
 					}
-					this.SendPropertyChanged("Role");
+					this.SendPropertyChanged("Merchandise");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="salesheader_SalesDetail", Storage="_salesheader", ThisKey="SalesHeaderId", OtherKey="Id", IsForeignKey=true)]
+		public salesheader salesheader
+		{
+			get
+			{
+				return this._salesheader.Entity;
+			}
+			set
+			{
+				salesheader previousValue = this._salesheader.Entity;
+				if (((previousValue != value) 
+							|| (this._salesheader.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._salesheader.Entity = null;
+						previousValue.SalesDetails.Remove(this);
+					}
+					this._salesheader.Entity = value;
+					if ((value != null))
+					{
+						value.SalesDetails.Add(this);
+						this._SalesHeaderId = value.Id;
+					}
+					else
+					{
+						this._SalesHeaderId = default(string);
+					}
+					this.SendPropertyChanged("salesheader");
 				}
 			}
 		}
@@ -1366,180 +1609,6 @@ namespace LKS_SMKSales
 			{
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
-		}
-		
-		private void attach_SalesHeaders(SalesHeader entity)
-		{
-			this.SendPropertyChanging();
-			entity.Administrator = this;
-		}
-		
-		private void detach_SalesHeaders(SalesHeader entity)
-		{
-			this.SendPropertyChanging();
-			entity.Administrator = null;
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Customer")]
-	public partial class Customer : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private string _Id;
-		
-		private string _Name;
-		
-		private string _Email;
-		
-		private string _PhoneNumber;
-		
-		private EntitySet<SalesHeader> _SalesHeaders;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIdChanging(string value);
-    partial void OnIdChanged();
-    partial void OnNameChanging(string value);
-    partial void OnNameChanged();
-    partial void OnEmailChanging(string value);
-    partial void OnEmailChanged();
-    partial void OnPhoneNumberChanging(string value);
-    partial void OnPhoneNumberChanged();
-    #endregion
-		
-		public Customer()
-		{
-			this._SalesHeaders = new EntitySet<SalesHeader>(new Action<SalesHeader>(this.attach_SalesHeaders), new Action<SalesHeader>(this.detach_SalesHeaders));
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Id", DbType="VarChar(10) NOT NULL", CanBeNull=false, IsPrimaryKey=true)]
-		public string Id
-		{
-			get
-			{
-				return this._Id;
-			}
-			set
-			{
-				if ((this._Id != value))
-				{
-					this.OnIdChanging(value);
-					this.SendPropertyChanging();
-					this._Id = value;
-					this.SendPropertyChanged("Id");
-					this.OnIdChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name", DbType="VarChar(255) NOT NULL", CanBeNull=false)]
-		public string Name
-		{
-			get
-			{
-				return this._Name;
-			}
-			set
-			{
-				if ((this._Name != value))
-				{
-					this.OnNameChanging(value);
-					this.SendPropertyChanging();
-					this._Name = value;
-					this.SendPropertyChanged("Name");
-					this.OnNameChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Email", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string Email
-		{
-			get
-			{
-				return this._Email;
-			}
-			set
-			{
-				if ((this._Email != value))
-				{
-					this.OnEmailChanging(value);
-					this.SendPropertyChanging();
-					this._Email = value;
-					this.SendPropertyChanged("Email");
-					this.OnEmailChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PhoneNumber", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
-		public string PhoneNumber
-		{
-			get
-			{
-				return this._PhoneNumber;
-			}
-			set
-			{
-				if ((this._PhoneNumber != value))
-				{
-					this.OnPhoneNumberChanging(value);
-					this.SendPropertyChanging();
-					this._PhoneNumber = value;
-					this.SendPropertyChanged("PhoneNumber");
-					this.OnPhoneNumberChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Customer_SalesHeader", Storage="_SalesHeaders", ThisKey="Id", OtherKey="CustomerId")]
-		public EntitySet<SalesHeader> SalesHeaders
-		{
-			get
-			{
-				return this._SalesHeaders;
-			}
-			set
-			{
-				this._SalesHeaders.Assign(value);
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-		
-		private void attach_SalesHeaders(SalesHeader entity)
-		{
-			this.SendPropertyChanging();
-			entity.Customer = this;
-		}
-		
-		private void detach_SalesHeaders(SalesHeader entity)
-		{
-			this.SendPropertyChanging();
-			entity.Customer = null;
 		}
 	}
 }
